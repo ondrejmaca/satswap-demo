@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// secp256k1 private keys must be exactly 32 bytes — bolt11.sign rejects anything else
+// Random 32 bytes — used as a secp256k1 private key by bolt11.sign() below
 const DEMO_PRIVATE_KEY = randomBytes(32);
 
 // Tracks when each payment hash was first seen — drives simulated status
@@ -73,5 +73,9 @@ app.get("/status/:paymentHash", (req, res) => {
   req.on("close", () => clearTimeout(timer));
 });
 
-const PORT = process.env.PORT ?? 4000;
-app.listen(PORT, () => console.log(`api listening on :${PORT}`));
+if (process.env.NODE_ENV !== "test") {
+  const PORT = process.env.PORT ?? 4000;
+  app.listen(PORT, () => console.log(`api listening on :${PORT}`));
+}
+
+export default app;
