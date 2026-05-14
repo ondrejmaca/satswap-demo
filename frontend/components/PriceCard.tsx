@@ -1,5 +1,6 @@
-import { COINS, FIATS, fmt } from "../constants";
+import { COINS, FIATS } from "../constants";
 import type { Coin } from "../constants";
+import { fmt } from "../format";
 import type { Prices } from "../api";
 
 interface PriceCardProps {

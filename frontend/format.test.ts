@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fmt } from "./constants";
+import { fmt } from "./format";
 
 describe("fmt", () => {
   it("formats with default 2 decimals", () => {

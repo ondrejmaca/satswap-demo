@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { decodeInvoice, fetchPaymentStatus } from "../api";
 import type { DecodedInvoice, PaymentStatus } from "../api";
-import { fmt } from "../constants";
+import { fmt } from "../format";
 
 export default function DecoderPage() {
   const [invoice, setInvoice] = useState("");

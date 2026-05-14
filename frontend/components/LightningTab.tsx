@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { generateInvoice } from "../api";
-import { fmt } from "../constants";
+import { fmt } from "../format";
 
 interface LightningTabProps {
   btcPrice: number;

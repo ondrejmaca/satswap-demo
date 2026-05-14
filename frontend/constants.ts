@@ -12,11 +12,3 @@ export const FIATS = [
 
 export type Coin = typeof COINS[number];
 export type Fiat = typeof FIATS[number];
-
-export const fmt = (n: number, dec = 2): string =>
-  isNaN(n)
-    ? "—"
-    : new Intl.NumberFormat("en-GB", {
-        minimumFractionDigits: dec,
-        maximumFractionDigits: dec,
-      }).format(n);
