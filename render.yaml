@@ -6,7 +6,6 @@ services:
     name: satswap-api
     runtime: node
     rootDir: api
-    plan: free
     buildCommand: npm install
     startCommand: npm start
 
@@ -15,7 +14,6 @@ services:
     name: satswap-frontend
     runtime: static
     rootDir: frontend
-    plan: free
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
     routes:
