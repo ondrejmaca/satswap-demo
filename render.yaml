@@ -1,0 +1,31 @@
+# Render Blueprint — deploys both services from a single commit.
+# https://render.com/docs/blueprint-spec
+services:
+  # Express API
+  - type: web
+    name: satswap-api
+    runtime: node
+    rootDir: api
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+
+  # Vite static frontend
+  - type: web
+    name: satswap-frontend
+    runtime: static
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      # Proxy /api/* to the backend service — mirrors the Vite dev proxy
+      # NOTE: the destination URL must match the actual Render-assigned hostname
+      # of the satswap-api service. Update after the first deploy.
+      - type: rewrite
+        source: /api/*
+        destination: https://satswap-api.onrender.com/*
+      # SPA fallback — any non-matching path serves index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
