@@ -1,0 +1,19 @@
+# Site address comes from the DOMAIN env var.
+# On the server: DOMAIN=satswap.duckdns.org → automatic HTTPS via Let's Encrypt.
+# Locally:        DOMAIN=:80               → plain HTTP on port 80.
+{$DOMAIN} {
+    encode gzip
+
+    # Proxy /api/* to the backend service, mirroring the Vite dev proxy.
+    handle /api/* {
+        uri strip_prefix /api
+        reverse_proxy api:4000
+    }
+
+    # Serve the built SPA, with index.html fallback for client-side routing.
+    handle {
+        root * /usr/share/caddy
+        try_files {path} /index.html
+        file_server
+    }
+}
