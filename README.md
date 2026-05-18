@@ -86,7 +86,7 @@ You can verify the round-trip directly in the GUI: generate an invoice on the Ex
 
 ## Tech stack
 
-| | |
+| Layer | Tools |
 |---|---|
 | Frontend | React, TypeScript, Vite, Recharts, plain CSS |
 | Backend | Node.js, Express, bolt11 |
